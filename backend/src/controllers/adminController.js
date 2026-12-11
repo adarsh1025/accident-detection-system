@@ -5,7 +5,7 @@ const Location = require("../models/Location");
 
 const getAllUsersData = async (req, res) => {
   try {
-    const users = await User.find({ role: "user" })
+    const users = await User.find({ role: { $ne: "admin" } })
       .select("-password")
       .sort({ createdAt: -1 });
 
