@@ -9,6 +9,7 @@ function Login() {
     email: "",
     password: "",
   });
+  const [loginAs, setLoginAs] = useState("user");
 
   // handleChange
   const handleChange = (e) => {
@@ -23,13 +24,14 @@ function Login() {
     e.preventDefault();
 
     try {
-      const response = await loginUser(formData);
+      const response = await loginUser({ ...formData, loginAs });
 
       localStorage.setItem("token", response.token);
+      localStorage.setItem("role", response.role);
 
       alert("Login Successful");
 
-      navigate("/dashboard");
+      navigate(response.role === "admin" ? "/admin" : "/dashboard");
     } catch (error) {
       console.error("Login Error:", error);
 
@@ -182,6 +184,32 @@ function Login() {
           <div className="absolute -bottom-20 -left-16 w-48 h-48 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none"></div>
 
           <div className="absolute inset-0 rounded-[28px] border border-purple-300/10 pointer-events-none"></div>
+
+          {/* User / Admin Toggle */}
+          <div className="relative z-10 grid grid-cols-2 gap-2 mb-6 p-1 rounded-2xl bg-white/[0.04] border border-white/10">
+            <button
+              type="button"
+              onClick={() => setLoginAs("user")}
+              className={`py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                loginAs === "user"
+                  ? "bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow"
+                  : "text-gray-400 hover:text-white"
+              }`}
+            >
+              User Login
+            </button>
+            <button
+              type="button"
+              onClick={() => setLoginAs("admin")}
+              className={`py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                loginAs === "admin"
+                  ? "bg-gradient-to-r from-purple-500 to-cyan-400 text-[#090014] shadow"
+                  : "text-gray-400 hover:text-white"
+              }`}
+            >
+              Admin Login
+            </button>
+          </div>
 
           <form className="relative z-10 space-y-6" onSubmit={handleSubmit}>
             {/* Email */}
