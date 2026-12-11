@@ -24,7 +24,7 @@ const {
   getContacts,
   updateContact,
   deleteContact,
-  generateTelegramLink,
+  // generateTelegramLink,
 } = require("../controllers/contactController");
 
 const { protect } = require("../middleware/authMiddleware");
@@ -32,7 +32,7 @@ const { protect } = require("../middleware/authMiddleware");
 router.post("/", protect, addContact);
 router.get("/", protect, getContacts);
 
-router.post("/:id/telegram-link", protect, generateTelegramLink);
+// router.post("/:id/telegram-link", protect, generateTelegramLink);
 
 router.put("/:id", protect, updateContact);
 router.delete("/:id", protect, deleteContact);
