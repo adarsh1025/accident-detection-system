@@ -30,23 +30,23 @@ const contactSchema = new mongoose.Schema(
     },
 
     // Telegram successfully connect hone ka time
-    telegramLinkedAt: {
-      type: Date,
-      default: null,
-    },
+    // telegramLinkedAt: {
+    //   type: Date,
+    //   default: null,
+    // },
 
     // Temporary unique token for Telegram deep link
-    telegramLinkToken: {
-      type: String,
-      default: null,
-      index: true,
-    },
+    // telegramLinkToken: {
+    //   type: String,
+    //   default: null,
+    //   index: true,
+    // },
 
     // Link expiry
-    telegramLinkExpiresAt: {
-      type: Date,
-      default: null,
-    },
+    // telegramLinkExpiresAt: {
+    //   type: Date,
+    //   default: null,
+    // },
   },
   {
     timestamps: true,
